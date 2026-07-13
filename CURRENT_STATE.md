@@ -8,6 +8,8 @@ Bootstrap complete.
 
 Business Unit Evidence Register established.
 
+ECAM-001 active.
+
 ## Business Unit Evidence Available
 
 - OO
@@ -19,11 +21,11 @@ Empty.
 
 ## Capability Assessments
 
-None.
+- EA-001 complete (OO · PBI comparative assessment per ECAM-001)
 
 ## Enterprise Assessments
 
-None.
+None beyond EA-001 assessment outcomes.
 
 ## Enterprise Recommendations
 
@@ -31,4 +33,4 @@ None.
 
 ## Repository Maturity
 
-Bootstrap - evidence recorded; assessment not started.
+Evidence registered; first comparative assessment recorded; no enterprise recommendations.
