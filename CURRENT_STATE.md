@@ -6,13 +6,20 @@ Repository created.
 
 Bootstrap complete.
 
+Business Unit Evidence Register established.
+
+## Business Unit Evidence Available
+
+- OO
+- PBI
+
 ## Capability Catalogue
 
 Empty.
 
-## Business Unit Evidence
+## Capability Assessments
 
-Pending import.
+None.
 
 ## Enterprise Assessments
 
@@ -24,4 +31,4 @@ None.
 
 ## Repository Maturity
 
-Bootstrap.
+Bootstrap - evidence recorded; assessment not started.
