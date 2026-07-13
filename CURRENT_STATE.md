@@ -4,19 +4,24 @@
 
 Repository created.
 
-Initial scope established.
+Bootstrap complete.
 
-## Evidence Currently Available
+## Capability Catalogue
 
-| Business Unit | Status |
-| --- | --- |
-| OO | Present (structure only; documents not imported) |
-| PBI | Present (structure only; documents not imported) |
+Empty.
 
-## Enterprise Capability Decisions
+## Business Unit Evidence
+
+Pending import.
+
+## Enterprise Assessments
 
 None.
 
-## Assessment Status
+## Enterprise Recommendations
 
-Initial catalogue pending.
+None.
+
+## Repository Maturity
+
+Bootstrap.
