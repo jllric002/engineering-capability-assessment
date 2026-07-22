@@ -1,3 +1,6 @@
+﻿> **ARCHIVAL:** Authoritative maintenance has moved to
+> [jllric002/enterprise-engineering](https://github.com/jllric002/enterprise-engineering).
+> See [ARCHIVAL_NOTICE.md](ARCHIVAL_NOTICE.md).
 # Enterprise Engineering Capability Assessment
 
 ## Purpose
@@ -88,3 +91,4 @@ templates/               # Shared templates
 ## Current State
 
 See [CURRENT_STATE.md](CURRENT_STATE.md).
+
