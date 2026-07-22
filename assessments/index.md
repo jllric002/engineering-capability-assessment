@@ -17,6 +17,7 @@ Assessment documents retain their own authority. This index does not reinterpret
 | Path | Purpose | Status |
 | --- | --- | --- |
 | [EA-001.md](EA-001.md) | Cross-Business Unit comparative assessment (OO · PBI) per ECAM-001 | Complete (per [CURRENT_STATE.md](../CURRENT_STATE.md)) |
+| [RAR-ECA-001-2026-07-22.md](RAR-ECA-001-2026-07-22.md) | Repository Assessment and Reconciliation (EEF-RAR-001) close-out | C1 — closed 2026-07-22 |
 
 ## Ownership
 
