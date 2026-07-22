@@ -1,0 +1,54 @@
+contract_id: ECA-CONTRACT-VALIDATION
+version: "1.0.0"
+owner: engineering-capability-assessment
+classification: AUTHORITATIVE ENGINEERING CONTRACT
+contract_kind: validation
+status: active
+semantics_changed: false
+platform_bindable: true
+compatibility:
+  status: compatible
+  proof_mirror: enterprise-engineering-monorepo-proof/capability-assessment/validation/run-proof.sh
+  notes: >
+    Proof run-proof.sh is proof-sandbox only and becomes unnecessary for
+    authoritative contract sourcing. Publication validator is schema fail-closed.
+description: >
+  Validation contract surfaces owned by ECA. Publishes validator entrypoints
+  and references existing ECA assessment validation posture without introducing
+  Runtime behaviour.
+required_fields:
+  - contract_id
+  - version
+  - owner
+  - publication_validator
+  - validation_surfaces
+optional_fields:
+  - proof_validator_disposition
+source_refs:
+  - validation/validate-contracts.py
+  - ECAM-001.md
+  - AGENTS.md
+publication_validator:
+  path: validation/validate-contracts.py
+  mode: fail-closed
+  scope: published-authoritative-contracts
+proof_validator_disposition:
+  path: enterprise-engineering-monorepo-proof/capability-assessment/validation/run-proof.sh
+  classification: proof-only
+  necessary_for_authoritative_source: false
+validation_surfaces:
+  - id: publication-validator
+    path: validation/validate-contracts.py
+    role: fail-closed-publication-gate
+  - id: assessment-method
+    path: ECAM-001.md
+    role: assessment-method-validation-posture
+  - id: eca-val-artefacts
+    path: VAL-*.md
+    role: assessment-validation-evidence
+fail_closed_rules:
+  - Invalid published contracts must not be treated as Active for Platform binding
+  - Design-only artefacts must not be marked Active
+  - Proof paths are not authoritative validation dependencies
+  - No PASS/ready claim without evidence path
+  - Assessment outcomes remain ECA-owned; validation does not transfer governance

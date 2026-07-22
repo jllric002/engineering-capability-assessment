@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/authoritative-contract.schema.json",
+  "title": "AuthoritativeEngineeringContract",
+  "description": "Common schema for ECA-published authoritative engineering contracts. Fail closed on invalid contracts.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "contract_id",
+    "version",
+    "owner",
+    "classification",
+    "contract_kind",
+    "compatibility"
+  ],
+  "properties": {
+    "contract_id": {
+      "type": "string",
+      "pattern": "^ECA-CONTRACT-[A-Z0-9-]+$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "owner": {
+      "type": "string",
+      "const": "engineering-capability-assessment"
+    },
+    "classification": {
+      "type": "string",
+      "enum": [
+        "AUTHORITATIVE ENGINEERING CONTRACT",
+        "AUTHORITATIVE METHOD",
+        "AUTHORITATIVE AUTHORITY DEFINITION"
+      ]
+    },
+    "contract_kind": {
+      "type": "string",
+      "enum": [
+        "authority-definition",
+        "engineering-methodology",
+        "routing",
+        "validation",
+        "evidence",
+        "engineering-disposition",
+        "cross-domain",
+        "methodology"
+      ]
+    },
+    "compatibility": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["identical", "compatible", "incompatible", "additional"]
+        },
+        "proof_mirror": { "type": "string" },
+        "notes": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "draft", "deprecated"]
+    },
+    "source_refs": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "required_fields": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "optional_fields": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "platform_bindable": { "type": "boolean" },
+    "semantics_changed": {
+      "type": "boolean",
+      "const": false
+    },
+    "description": { "type": "string" }
+  }
+}

@@ -1,0 +1,44 @@
+contract_id: ECA-CONTRACT-ENGINEERING-METHODOLOGIES
+version: "1.0.0"
+owner: engineering-capability-assessment
+classification: AUTHORITATIVE ENGINEERING CONTRACT
+contract_kind: engineering-methodology
+status: active
+semantics_changed: false
+platform_bindable: true
+compatibility:
+  status: compatible
+  proof_mirror: enterprise-engineering-monorepo-proof/capability-assessment/methods/*
+  notes: Publishes methodology index and refs; semantics owned by method YAMLs and existing ECAM-001 prose.
+description: >
+  Machine-readable publication of ECA engineering methodologies for Platform
+  consumption by reference. Does not redefine ECAM-001 prose as a parallel SoT.
+required_fields:
+  - contract_id
+  - version
+  - owner
+  - classification
+  - methodologies
+optional_fields:
+  - description
+  - related_guidance
+source_refs:
+  - methods/assessment.yaml
+  - methods/method-change.yaml
+  - AGENTS.md
+  - ECAM-001.md
+methodologies:
+  - methodology_id: eca-assessment
+    path: methods/assessment.yaml
+    work_types:
+      - capability_assessment
+      - eca_finding_to_eef_standard
+      - business_unit_validation_request
+  - methodology_id: eca-method-change
+    path: methods/method-change.yaml
+    work_types:
+      - assessment_method_change
+related_guidance:
+  - ECAM-001.md
+  - PRINCIPLES.md
+  - README.md

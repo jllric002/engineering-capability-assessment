@@ -1,0 +1,62 @@
+{
+  "stack": 8,
+  "title": "Publication Decision",
+  "generated_at": "2026-07-22T10:34:26Z",
+  "classification": "A",
+  "classification_labels": {
+    "A": "ECA minimum contracts published, locally validated, and bindable",
+    "B": "Minor publication gaps remain",
+    "C": "Significant restructuring required"
+  },
+  "scope_note": "Classification is ECA publication readiness only \u2014 not overall three-repository integration readiness.",
+  "why_not_a": [
+    "N/A \u2014 A selected for ECA-owned minimum surface only"
+  ],
+  "remaining_gaps_outside_a_claim": [
+    {
+      "gap": "Platform pin/bind manifest (GAP-002)",
+      "owner": "Platform"
+    },
+    {
+      "gap": "Three-repository live integration / hosted enforcement",
+      "owner": "Platform + joint governance",
+      "status": "Pending validation / Out of scope"
+    },
+    {
+      "gap": "Domain execution validators beyond publication gate (hosted enforcement)",
+      "owner": "Platform + ECA (joint; no hosted enforcement in this publication)",
+      "status": "Pending validation"
+    }
+  ],
+  "why_not_c": [
+    "Minimum AGENTS + two methodologies published",
+    "Focus contracts for methodologies/routing/validation/evidence/dispositions/cross-domain published",
+    "Schema validation PASS fail-closed",
+    "ECA-only routes bindable by reference",
+    "Semantic field sets compatible with proof mirrors (incompatible: 0)",
+    "Authority boundaries preserved (assessment-only; not governance/Runtime/EP)"
+  ],
+  "evidence": {
+    "inventory": "evidence/contract-publication/inventory.json",
+    "schema_validation": "evidence/contract-publication/schema-validation.json",
+    "authority_boundaries": "evidence/contract-publication/authority-boundaries.json",
+    "runtime_binding": "evidence/contract-publication/runtime-binding-assessment.json",
+    "proof_mirror_comparison": "evidence/contract-publication/proof-mirror-comparison.json",
+    "regression": "evidence/contract-publication/regression-evidence.json"
+  },
+  "published_contract_inventory_count": 9,
+  "platform_bindable_contract_count": 9,
+  "bindable_now_route_count": 4,
+  "incompatible_proof_mirrors": [],
+  "explicit_non_claims": [
+    "No runtime behaviour introduced",
+    "No proof artefact migration",
+    "No EP/EEF/BU/Platform/proof repository modification",
+    "No Platform pin/bind implemented",
+    "ECA is not engineering governance",
+    "ECA does not own Runtime behaviour",
+    "ECA does not own EP collaboration contracts",
+    "Classification A is not three-repository integration readiness"
+  ],
+  "authority_boundaries_preserved": true
+}

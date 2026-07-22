@@ -1,0 +1,117 @@
+{
+  "stack": 6,
+  "title": "Proof Mirror Comparison",
+  "generated_at": "2026-07-22T10:34:26Z",
+  "constraint": "Compare only. Do not migrate or delete proof artefacts.",
+  "comparisons": [
+    {
+      "artefact": "AGENTS.md",
+      "proof_mirror": "C:/GitHub/enterprise-engineering-monorepo-proof/capability-assessment/AGENTS.md",
+      "classification": "compatible",
+      "notes": "Semantics preserved; AUTHORITATIVE marker; proof paths removed; assessment ownership explicit"
+    },
+    {
+      "artefact": "methods/assessment.yaml",
+      "proof_mirror": "enterprise-engineering-monorepo-proof/capability-assessment/methods/assessment.yaml",
+      "classification": "compatible",
+      "notes": "Required field set and owner-scoped semantics preserved; classification authoritative; path/release deltas expected",
+      "proof_constraints_subset": true,
+      "work_types_match": true,
+      "dispositions_match": true
+    },
+    {
+      "artefact": "methods/method-change.yaml",
+      "proof_mirror": "enterprise-engineering-monorepo-proof/capability-assessment/methods/method-change.yaml",
+      "classification": "compatible",
+      "notes": "Required field set and owner-scoped semantics preserved; classification authoritative; path/release deltas expected",
+      "proof_constraints_subset": true,
+      "work_types_match": true,
+      "dispositions_match": true
+    },
+    {
+      "artefact": "contracts/engineering-methodologies.contract.yaml",
+      "proof_mirror": null,
+      "classification": "additional",
+      "notes": "ECA publication surface beyond proof mirror; no proof SoT"
+    },
+    {
+      "artefact": "contracts/routing.contract.yaml",
+      "proof_mirror": null,
+      "classification": "additional",
+      "notes": "ECA publication surface beyond proof mirror; no proof SoT"
+    },
+    {
+      "artefact": "contracts/validation.contract.yaml",
+      "proof_mirror": null,
+      "classification": "additional",
+      "notes": "ECA publication surface beyond proof mirror; no proof SoT"
+    },
+    {
+      "artefact": "contracts/evidence.contract.yaml",
+      "proof_mirror": null,
+      "classification": "additional",
+      "notes": "ECA publication surface beyond proof mirror; no proof SoT"
+    },
+    {
+      "artefact": "contracts/engineering-dispositions.contract.yaml",
+      "proof_mirror": null,
+      "classification": "additional",
+      "notes": "ECA publication surface beyond proof mirror; no proof SoT"
+    },
+    {
+      "artefact": "contracts/cross-domain.contract.yaml",
+      "proof_mirror": null,
+      "classification": "additional",
+      "notes": "ECA publication surface beyond proof mirror; no proof SoT"
+    },
+    {
+      "artefact": "contracts/registry.yaml",
+      "proof_mirror": null,
+      "classification": "additional",
+      "notes": "ECA publication surface beyond proof mirror; no proof SoT"
+    },
+    {
+      "artefact": "schemas/authoritative-contract.schema.json",
+      "proof_mirror": null,
+      "classification": "additional",
+      "notes": "ECA publication surface beyond proof mirror; no proof SoT"
+    },
+    {
+      "artefact": "schemas/methodology.schema.json",
+      "proof_mirror": null,
+      "classification": "additional",
+      "notes": "ECA publication surface beyond proof mirror; no proof SoT"
+    },
+    {
+      "artefact": "validation/validate-contracts.py",
+      "proof_mirror": null,
+      "classification": "additional",
+      "notes": "ECA publication surface beyond proof mirror; no proof SoT"
+    }
+  ],
+  "proof_only": [
+    {
+      "artefact": "capability-assessment/validation/run-proof.sh",
+      "classification": "proof-only",
+      "necessary_for_authoritative_source": false
+    },
+    {
+      "artefact": "capability-assessment/releases/ECA-PROOF-REL-001.yaml",
+      "classification": "proof-only",
+      "necessary_for_authoritative_source": false
+    },
+    {
+      "artefact": "capability-assessment/PROOF_STATUS.md",
+      "classification": "proof-only",
+      "necessary_for_authoritative_source": false
+    }
+  ],
+  "counts": {
+    "identical": 0,
+    "compatible": 3,
+    "incompatible": 0,
+    "additional": 10,
+    "proof_only": 3
+  },
+  "incompatible_mirrors": []
+}

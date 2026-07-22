@@ -1,0 +1,63 @@
+contract_id: ECA-CONTRACT-ENGINEERING-DISPOSITIONS
+version: "1.0.0"
+owner: engineering-capability-assessment
+classification: AUTHORITATIVE ENGINEERING CONTRACT
+contract_kind: engineering-disposition
+status: active
+semantics_changed: false
+platform_bindable: true
+compatibility:
+  status: compatible
+  proof_mirror: enterprise-engineering-monorepo-proof/platform/authority/schemas/disposition.schema.json + ECA method permitted_dispositions
+  notes: >
+    Platform owns disposition object schema. ECA publishes owner-scoped
+    permitted dispositions and constraints for ECA-owned routes.
+description: >
+  Engineering disposition rules for ECA-owned work types. Does not redefine
+  Platform disposition schema fields. Assessment disposition ownership remains
+  engineering-capability-assessment for ECA-only routes. Findings are not
+  EEF standards.
+required_fields:
+  - contract_id
+  - version
+  - owner
+  - disposition_owner
+  - permitted_dispositions_by_methodology
+  - prohibited_outcomes
+optional_fields:
+  - platform_disposition_schema_ref
+source_refs:
+  - methods/assessment.yaml
+  - methods/method-change.yaml
+  - AGENTS.md
+  - ECAM-001.md
+disposition_owner: engineering-capability-assessment
+platform_disposition_schema_ref: platform/authority/schemas/disposition.schema.json
+note: Schema path is Platform-owned; referenced for binding completeness only — not published or modified by ECA.
+permitted_dispositions_by_methodology:
+  eca-assessment:
+    - finding
+    - validated
+    - rejected
+    - escalated
+    - handoff-required
+  eca-method-change:
+    - validated
+    - rejected
+    - escalated
+    - unverified
+prohibited_outcomes:
+  - eef_standard_adoption_from_eca_alone
+  - ep_challenge_or_adjudication_from_eca
+  - runtime_behaviour_change_as_eca_disposition
+constraints:
+  - disposition_owner_for_eca_only_routes_is_engineering_capability_assessment
+  - must_not_create_eef_standards
+  - must_not_self_approve_eef_standard_adoption
+  - must_not_issue_ep_challenge_or_adjudication
+  - must_not_modify_runtime
+  - findings_are_not_eef_standards
+  - must_not_become_engineering_governance
+recommendation_required_by_methodology:
+  eca-assessment: false
+  eca-method-change: false

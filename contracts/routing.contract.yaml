@@ -1,0 +1,83 @@
+contract_id: ECA-CONTRACT-ROUTING
+version: "1.0.0"
+owner: engineering-capability-assessment
+classification: AUTHORITATIVE ENGINEERING CONTRACT
+contract_kind: routing
+status: active
+semantics_changed: false
+platform_bindable: true
+compatibility:
+  status: compatible
+  proof_mirror: enterprise-engineering-monorepo-proof/platform/authority/AUTHORITY_INDEX.yaml (capability-assessment domain + ECA routes)
+  notes: >
+    Platform owns the authority index bindings. ECA publishes domain routing
+    surfaces and work-type methodology bindings for pin/bind by reference.
+    Logical domain path capability-assessment/ maps to this repository root.
+description: >
+  Routing contract for ECA domain — work types, path gates, and methodology
+  bindings Platform may reference. Does not relocate Platform AUTHORITY_INDEX.
+  Platform routing is not semantic authority.
+required_fields:
+  - contract_id
+  - version
+  - owner
+  - domain
+  - work_type_bindings
+  - path_gates
+optional_fields:
+  - platform_logical_domain
+  - bind_path_mapping
+source_refs:
+  - AGENTS.md
+  - methods/assessment.yaml
+  - methods/method-change.yaml
+  - ECAM-001.md
+domain: capability-assessment
+authority: engineering-capability-assessment
+platform_logical_domain: capability-assessment
+agents_path: AGENTS.md
+bind_path_mapping:
+  proof_prefix: capability-assessment/
+  authoritative_root: .
+  note: Platform GAP-002 pin/bind maps proof capability-assessment/* paths to ECA repository root equivalents.
+work_type_bindings:
+  capability_assessment:
+    methodology: methods/assessment.yaml
+    disposition_owner: engineering-capability-assessment
+    cross_domain: false
+  assessment_method_change:
+    methodology: methods/method-change.yaml
+    disposition_owner: engineering-capability-assessment
+    cross_domain: false
+  eca_finding_to_eef_standard:
+    methodology: methods/assessment.yaml
+    disposition_owner: cross-domain
+    cross_domain: true
+    co_authorities:
+      - enterprise-engineering-framework
+    eca_role: finding_owner_not_standard_adopter
+    conditions:
+      - declare_every_affected_authority
+      - eca_must_not_self_approve_eef_standard_adoption
+      - findings_are_not_eef_standards
+  business_unit_validation_request:
+    methodology: methods/assessment.yaml
+    disposition_owner: none
+    cross_domain: true
+    note: Consumer participation only; BU may not own authority
+path_gates:
+  permitted:
+    - "**"
+  prohibited_as_eca_authority:
+    - framework/**
+    - partnership/**
+    - shared/**
+    - business-units/**
+    - proof/**
+constraints:
+  - platform_routing_is_not_semantic_authority
+  - repository_hosting_does_not_imply_authority_ownership
+  - richard_must_not_relay_or_reconcile_repository_facts
+  - eca_does_not_own_runtime_behaviour
+  - eca_does_not_own_ep_collaboration_contracts
+  - eca_is_not_engineering_governance

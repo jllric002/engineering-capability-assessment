@@ -1,0 +1,62 @@
+classification: AUTHORITATIVE METHOD
+methodology_id: eca-assessment
+owning_domain: capability-assessment
+version: "1.0.0"
+owner: engineering-capability-assessment
+compatibility:
+  proof_mirror: enterprise-engineering-monorepo-proof/capability-assessment/methods/assessment.yaml
+  field_set: identical
+  classification_delta: AUTHORITATIVE METHOD replaces proof-method classification marker
+  path_delta: ECA repository root replaces proof capability-assessment/ and proof-sandbox paths
+applicable_work_types:
+  - capability_assessment
+  - eca_finding_to_eef_standard
+  - business_unit_validation_request
+purpose: >
+  Govern capability assessment findings and comparative assessment under ECA
+  authority. Preserves assessment methodology without introducing runtime
+  behaviour or treating findings as EEF standards.
+required_inputs:
+  - structured Intent object
+  - Business Unit evidence references (register or BU-owned locations)
+permitted_paths:
+  - "**"
+prohibited_paths:
+  - framework/**
+  - partnership/**
+  - shared/**
+  - business-units/**
+  - proof/**
+required_validators:
+  - validation/validate-contracts.py
+completion_conditions:
+  - finding_remains_eca_owned
+  - paths_within_permitted
+  - eca_authority_boundaries_preserved
+escalation_conditions:
+  - attempt_to_create_eef_standard
+  - cross_domain_undeclared
+  - path_violation
+  - foreign_authority_approval
+  - sponsor_required_as_relay
+permitted_dispositions:
+  - finding
+  - validated
+  - rejected
+  - escalated
+  - handoff-required
+evidence_requirements:
+  - routing_report
+  - finding_record
+authority_constraints:
+  - must_not_create_eef_standards
+  - must_not_modify_runtime
+  - must_not_issue_ep_challenge_or_adjudication
+  - must_not_become_engineering_governance
+  - must_not_treat_findings_as_eef_standards
+  - must_not_treat_platform_routing_as_semantic_authority
+  - must_not_require_sponsor_relay_of_repository_facts
+release_effect: engineering-capability-assessment-authority-domain-only
+source_refs:
+  - ECAM-001.md
+  - AGENTS.md

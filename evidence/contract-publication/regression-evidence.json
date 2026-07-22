@@ -1,0 +1,39 @@
+{
+  "stack": 7,
+  "title": "Regression Evidence",
+  "generated_at": "2026-07-22T10:34:26Z",
+  "commands": [
+    {
+      "command": "py -3 validation/validate-contracts.py",
+      "exit_code": 0,
+      "evidence_path": "evidence/contract-publication/schema-validation.json",
+      "result": "PASS"
+    }
+  ],
+  "applicable_eca_validators": [
+    {
+      "id": "VAL-ECA-ACP-001",
+      "path": "VAL-ECA-ACP-001.md",
+      "status": "PASS"
+    },
+    {
+      "id": "ECAM-001",
+      "path": "ECAM-001.md",
+      "status": "Pending validation",
+      "notes": "Pre-existing assessment method; semantics preserved by reference; not re-executed as executable gate"
+    },
+    {
+      "id": "EA-001",
+      "path": "assessments/EA-001.md",
+      "status": "Pending validation",
+      "notes": "Existing assessment record unchanged; no re-assessment performed"
+    }
+  ],
+  "no_change_demonstrated": {
+    "assessment_semantics": "PASS \u2014 semantics_changed false; ECAM-001 remains human method SoT; work types/dispositions compatible with proof",
+    "eca_authority": "PASS \u2014 owner engineering-capability-assessment; README/PRINCIPLES boundaries preserved in AGENTS.md",
+    "runtime_behaviour": "PASS \u2014 no runtime code introduced; Runtime not invoked",
+    "ownership_transfer": "PASS \u2014 no EP/EEF/BU/Platform/proof repos modified; no ownership transferred",
+    "repository_assessment_only": "PASS \u2014 ECA remains authoritative only for assessment capability"
+  }
+}

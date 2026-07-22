@@ -1,0 +1,96 @@
+contract_id: ECA-CONTRACT-CROSS-DOMAIN
+version: "1.0.0"
+owner: engineering-capability-assessment
+classification: AUTHORITATIVE ENGINEERING CONTRACT
+contract_kind: cross-domain
+status: active
+semantics_changed: false
+platform_bindable: true
+compatibility:
+  status: compatible
+  proof_mirror: enterprise-engineering-monorepo-proof/platform/authority/AUTHORITY_INDEX.yaml eca_finding_to_eef_standard + capability-assessment AGENTS cross-domain rules
+  notes: >
+    ECA publishes ECA-owned cross-domain participation rules. Peer authorities
+    retain their own publications. Dual declaration required; no cross-approval.
+description: >
+  Cross-domain interaction rules owned by ECA for routes that list
+  capability-assessment. Preserves each listed owner. Does not assign foreign
+  authority to ECA. Does not expand ECA into governance, Runtime, or EP
+  collaboration ownership.
+required_fields:
+  - contract_id
+  - version
+  - owner
+  - cross_domain_routes
+  - prohibited_transfers
+optional_fields:
+  - escalation_and_stopping_rules
+source_refs:
+  - AGENTS.md
+  - contracts/routing.contract.yaml
+  - ECAM-001.md
+  - PRINCIPLES.md
+cross_domain_routes:
+  eca_finding_to_eef_standard:
+    authorities:
+      - engineering-capability-assessment
+      - enterprise-engineering-framework
+    eca_methodology: methods/assessment.yaml
+    peer_methodology_expected: framework/methods/standard-adoption.yaml
+    disposition_owner: cross-domain
+    conditions:
+      - declare_every_affected_authority
+      - eca_must_not_self_approve_eef_standard_adoption
+      - findings_are_not_eef_standards
+      - reject_single_domain_declaration
+  business_unit_validation_request:
+    authorities:
+      - engineering-partnership
+      - engineering-capability-assessment
+      - enterprise-engineering-framework
+    eca_methodology: methods/assessment.yaml
+    disposition_owner: none
+    conditions:
+      - business_units_may_not_own_authority
+      - declare_every_affected_authority
+prohibited_transfers:
+  - eca_self_approves_eef_standard_adoption
+  - eca_creates_or_amends_eef_standards
+  - eca_issues_ep_challenge_or_adjudication
+  - eca_modifies_runtime
+  - eca_becomes_engineering_governance
+  - shared_or_bu_as_authority_owner
+  - platform_routing_as_semantic_authority
+  - hosting_implies_authority_ownership
+  - sponsor_as_orchestration_or_relay_layer
+escalation_and_stopping_rules:
+  escalate_when:
+    - cross_domain_effect_without_declared_multi_authority_route
+    - attempt_to_create_or_amend_eef_standards_from_eca_alone
+    - attempt_to_modify_runtime
+    - attempt_to_issue_challenge_or_adjudication_from_eca
+    - foreign_authority_attempts_to_approve_eca_assessment_outcomes
+    - ambiguous_work_type_absent_from_authority_index
+  stop_when:
+    - approval_required_for_significant_direction_change
+    - evidence_unavailable_after_reasonable_attempt
+    - repository_inaccessible
+    - conflicting_authoritative_sources_unresolvable_without_sponsor
+    - safety_or_governance_boundary_reached
+  must_not_stop_because:
+    - next_task_exists
+    - uncertainty_can_be_investigated
+    - validation_can_continue
+    - documentation_can_be_improved
+  source_refs:
+    - ECAM-001.md
+    - PRINCIPLES.md
+ownership_preservation:
+  - Each listed authority retains ownership of its domain semantics
+  - ECA owns assessment methods, validation, findings, and assessment outcomes
+  - EEF owns Runtime and standard adoption / enterprise governance
+  - EP owns Challenge and Adjudication
+  - Business Units own implementation and runtime behaviour
+  - Platform owns routing index bindings — not domain semantics
+  - Platform remains consumer only of ECA contracts by reference
+  - Hosting does not imply authority ownership

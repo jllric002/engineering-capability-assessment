@@ -1,0 +1,94 @@
+{
+  "stack": 1,
+  "title": "ECA Contract Inventory (Reconcile)",
+  "generated_at": "2026-07-22T10:34:26Z",
+  "repository": "engineering-capability-assessment",
+  "upstream_assessment": "enterprise-engineering-monorepo-proof/proof/decisions/AUTHORITATIVE_CONTRACT_INTEGRATION_ASSESSMENT.md",
+  "classes": {
+    "authoritative_and_machine_consumable": "Published Active machine-readable SoT under ECA for Platform consumption by reference",
+    "authoritative_but_implicit": "Authority exists in prose/ECAM-001 but was not machine-consumable before publication",
+    "partially_published": "Semantics exist; Platform-consumable form incomplete",
+    "missing": "Required for Platform binding but not present in ECA",
+    "design_only": "Design artefact not Active for binding",
+    "not_owned_by_eca": "Owned by Platform / EP / EEF / Proof / Business Units \u2014 not ECA publication scope"
+  },
+  "required_contract_classes": [
+    {
+      "class": "capability assessment methodologies",
+      "pre_publication": "authoritative_but_implicit",
+      "post_publication": "authoritative_and_machine_consumable",
+      "path": "methods/assessment.yaml + methods/method-change.yaml + ECAM-001.md",
+      "evidence": "ECAM-001 Active prose + proof method mirrors; machine methods published"
+    },
+    {
+      "class": "assessment validation",
+      "pre_publication": "partially_published",
+      "post_publication": "authoritative_and_machine_consumable",
+      "path": "contracts/validation.contract.yaml + validation/validate-contracts.py",
+      "evidence": "Assessment validation posture existed in prose; publication validator added"
+    },
+    {
+      "class": "assessment evidence",
+      "pre_publication": "authoritative_but_implicit",
+      "post_publication": "authoritative_and_machine_consumable",
+      "path": "contracts/evidence.contract.yaml",
+      "evidence": "BU Evidence Register + ECAM-001 evidence rules; finding contract published without EEF adoption"
+    },
+    {
+      "class": "assessment routing participation",
+      "pre_publication": "partially_published",
+      "post_publication": "authoritative_and_machine_consumable",
+      "path": "contracts/routing.contract.yaml",
+      "evidence": "Proof AUTHORITY_INDEX ECA routes; ECA-side bindings published; Platform index remains Platform-owned"
+    },
+    {
+      "class": "assessment dispositions",
+      "pre_publication": "partially_published",
+      "post_publication": "authoritative_and_machine_consumable",
+      "path": "contracts/engineering-dispositions.contract.yaml",
+      "evidence": "Method permitted_dispositions; disposition_owner engineering-capability-assessment"
+    },
+    {
+      "class": "cross-domain interaction",
+      "pre_publication": "partially_published",
+      "post_publication": "authoritative_and_machine_consumable",
+      "path": "contracts/cross-domain.contract.yaml",
+      "evidence": "eca_finding_to_eef_standard dual authority; ECA must not self-approve EEF adoption"
+    },
+    {
+      "class": "repository authority",
+      "pre_publication": "authoritative_but_implicit",
+      "post_publication": "authoritative_and_machine_consumable",
+      "path": "AGENTS.md",
+      "evidence": "README / PRINCIPLES / ECAM-001 authority matrix; now AGENTS.md"
+    },
+    {
+      "class": "publication registry",
+      "pre_publication": "missing",
+      "post_publication": "authoritative_and_machine_consumable",
+      "path": "contracts/registry.yaml",
+      "evidence": "Registry published for Platform bind-by-reference"
+    },
+    {
+      "class": "Platform pin/bind manifest",
+      "pre_publication": "missing",
+      "post_publication": "not_owned_by_eca",
+      "path": null,
+      "evidence": "GAP-002 Platform-owned; not implemented here"
+    },
+    {
+      "class": "Platform disposition object schema",
+      "pre_publication": "not_owned_by_eca",
+      "post_publication": "not_owned_by_eca",
+      "path": null,
+      "evidence": "Referenced only; not published by ECA"
+    },
+    {
+      "class": "EP collaboration contracts / EEF governance / Runtime",
+      "pre_publication": "not_owned_by_eca",
+      "post_publication": "not_owned_by_eca",
+      "path": null,
+      "evidence": "Explicitly out of ECA authority; boundaries preserved"
+    }
+  ]
+}

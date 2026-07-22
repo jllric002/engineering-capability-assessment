@@ -1,0 +1,72 @@
+# Published authoritative contract registry — ECA
+# Navigation + bind surface for Platform (by reference). Not a runtime.
+# Status Active = published for consumption by reference; no hosted enforcement.
+
+registry_version: "1.0.0"
+owner: engineering-capability-assessment
+classification: AUTHORITATIVE ENGINEERING CONTRACT
+updated_at: "2026-07-22"
+common_schema: schemas/authoritative-contract.schema.json
+methodology_schema: schemas/methodology.schema.json
+authority_definition: AGENTS.md
+validator: validation/validate-contracts.py
+fail_closed: true
+platform_logical_domain: capability-assessment
+bind_path_mapping:
+  proof_prefix: capability-assessment/
+  authoritative_root: .
+
+contracts:
+  - id: ECA-CONTRACT-AUTHORITY
+    kind: authority-definition
+    version: "1.0.0"
+    path: AGENTS.md
+    platform_bindable: true
+
+  - id: ECA-CONTRACT-METHOD-ASSESSMENT
+    kind: methodology
+    version: "1.0.0"
+    path: methods/assessment.yaml
+    platform_bindable: true
+
+  - id: ECA-CONTRACT-METHOD-METHOD-CHANGE
+    kind: methodology
+    version: "1.0.0"
+    path: methods/method-change.yaml
+    platform_bindable: true
+
+  - id: ECA-CONTRACT-ENGINEERING-METHODOLOGIES
+    kind: engineering-methodology
+    version: "1.0.0"
+    path: contracts/engineering-methodologies.contract.yaml
+    platform_bindable: true
+
+  - id: ECA-CONTRACT-ROUTING
+    kind: routing
+    version: "1.0.0"
+    path: contracts/routing.contract.yaml
+    platform_bindable: true
+
+  - id: ECA-CONTRACT-VALIDATION
+    kind: validation
+    version: "1.0.0"
+    path: contracts/validation.contract.yaml
+    platform_bindable: true
+
+  - id: ECA-CONTRACT-EVIDENCE
+    kind: evidence
+    version: "1.0.0"
+    path: contracts/evidence.contract.yaml
+    platform_bindable: true
+
+  - id: ECA-CONTRACT-ENGINEERING-DISPOSITIONS
+    kind: engineering-disposition
+    version: "1.0.0"
+    path: contracts/engineering-dispositions.contract.yaml
+    platform_bindable: true
+
+  - id: ECA-CONTRACT-CROSS-DOMAIN
+    kind: cross-domain
+    version: "1.0.0"
+    path: contracts/cross-domain.contract.yaml
+    platform_bindable: true

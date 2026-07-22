@@ -1,0 +1,57 @@
+contract_id: ECA-CONTRACT-EVIDENCE
+version: "1.0.0"
+owner: engineering-capability-assessment
+classification: AUTHORITATIVE ENGINEERING CONTRACT
+contract_kind: evidence
+status: active
+semantics_changed: false
+platform_bindable: true
+compatibility:
+  status: compatible
+  proof_mirror: methodology evidence_requirements + platform disposition.schema.json + scenario-04 finding contract
+  notes: >
+    Evidence artefact requirements for ECA methodologies are published here.
+    Finding artefacts remain ECA-owned and are not EEF standard adoption.
+    Disposition object schema remains Platform-owned; ECA declares requirements only.
+description: >
+  Evidence and handoff contract for ECA-owned methodologies. Declares required
+  artefacts (finding_record, etc.) without migrating proof results, without
+  duplicating BU evidence as authoritative, and without changing Platform
+  disposition schema.
+required_fields:
+  - contract_id
+  - version
+  - owner
+  - methodology_evidence_requirements
+  - handoff_rules
+optional_fields:
+  - publication_evidence_root
+  - platform_disposition_schema_ref
+source_refs:
+  - methods/assessment.yaml
+  - methods/method-change.yaml
+  - ECAM-001.md
+  - business-units/README.md
+  - AGENTS.md
+publication_evidence_root: evidence/contract-publication/
+platform_disposition_schema_ref: platform/authority/schemas/disposition.schema.json
+note: Schema path is Platform-owned; referenced for binding completeness only — not published or modified by ECA.
+methodology_evidence_requirements:
+  eca-assessment:
+    - routing_report
+    - finding_record
+  eca-method-change:
+    - routing_report
+    - disposition_record
+handoff_rules:
+  - Finding handoff requires ECA-owned finding_record
+  - Findings are not EEF standards and must not be treated as standard adoption
+  - Cross-domain handoffs must produce a cross-domain evidence record
+  - Business Unit evidence remains BU-owned; ECA references, does not duplicate as authoritative
+  - Proof sandbox evidence roots (proof/results/**) are not authoritative ECA evidence
+  - Disposition schema ownership remains Platform
+rules:
+  - No assurance claim without current evidence path
+  - Evidence requirements are ECA-declared; object schema is Platform-owned
+  - Richard must not assemble or relay evidence between repositories for routine handoffs
+  - Assessment evidence is referenced; copies in this repository are not authoritative BU sources

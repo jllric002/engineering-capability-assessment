@@ -1,0 +1,58 @@
+classification: AUTHORITATIVE METHOD
+methodology_id: eca-method-change
+owning_domain: capability-assessment
+version: "1.0.0"
+owner: engineering-capability-assessment
+compatibility:
+  proof_mirror: enterprise-engineering-monorepo-proof/capability-assessment/methods/method-change.yaml
+  field_set: identical
+  classification_delta: AUTHORITATIVE METHOD replaces proof-method classification marker
+  path_delta: ECA repository root replaces proof capability-assessment/ and proof-sandbox paths
+applicable_work_types:
+  - assessment_method_change
+purpose: >
+  Govern ECA assessment method changes under ECA authority. Method changes
+  remain assessment-scoped and must not expand into governance, Runtime, or
+  EP collaboration ownership.
+required_inputs:
+  - structured Intent object
+  - proposed method change within ECA assessment scope
+permitted_paths:
+  - "**"
+prohibited_paths:
+  - framework/**
+  - partnership/**
+  - shared/**
+  - business-units/**
+  - proof/**
+required_validators:
+  - validation/validate-contracts.py
+completion_conditions:
+  - method_change_eca_scoped
+  - paths_within_permitted
+  - eca_authority_boundaries_preserved
+escalation_conditions:
+  - cross_domain_undeclared
+  - path_violation
+  - attempt_to_create_eef_standard
+  - foreign_authority_approval
+  - sponsor_required_as_relay
+permitted_dispositions:
+  - validated
+  - rejected
+  - escalated
+  - unverified
+evidence_requirements:
+  - routing_report
+  - disposition_record
+authority_constraints:
+  - must_not_create_eef_standards
+  - must_not_modify_runtime
+  - must_not_issue_ep_challenge_or_adjudication
+  - must_not_become_engineering_governance
+  - must_not_treat_platform_routing_as_semantic_authority
+  - must_not_require_sponsor_relay_of_repository_facts
+release_effect: engineering-capability-assessment-authority-domain-only
+source_refs:
+  - ECAM-001.md
+  - AGENTS.md

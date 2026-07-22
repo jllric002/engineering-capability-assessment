@@ -1,0 +1,78 @@
+{
+  "stack": 5,
+  "title": "Binding-Readiness Assessment",
+  "generated_at": "2026-07-22T10:34:26Z",
+  "constraint": "Completeness only. Runtime not invoked. Platform not modified.",
+  "reference_index": "enterprise-engineering-monorepo-proof/platform/authority/AUTHORITY_INDEX.yaml",
+  "note": "Uses proof Platform index as the consumer shape reference; live Platform pin/bind (GAP-002) remains missing.",
+  "authority_definition_present": true,
+  "registry_present": true,
+  "routes": [
+    {
+      "route_id": "capability_assessment",
+      "agents_present": true,
+      "methodology_present": true,
+      "methodology_path": "methods/assessment.yaml",
+      "required_fields_complete": true,
+      "missing_fields": [],
+      "cross_domain": false,
+      "disposition_owner": "engineering-capability-assessment",
+      "classification": "bindable_now",
+      "platform_could_consume_by_reference": true,
+      "runtime_invoked": false,
+      "notes": "ECA-only route complete and machine-readable; live bind awaits Platform GAP-002"
+    },
+    {
+      "route_id": "assessment_method_change",
+      "agents_present": true,
+      "methodology_present": true,
+      "methodology_path": "methods/method-change.yaml",
+      "required_fields_complete": true,
+      "missing_fields": [],
+      "cross_domain": false,
+      "disposition_owner": "engineering-capability-assessment",
+      "classification": "bindable_now",
+      "platform_could_consume_by_reference": true,
+      "runtime_invoked": false,
+      "notes": "ECA-only route complete and machine-readable; live bind awaits Platform GAP-002"
+    },
+    {
+      "route_id": "eca_finding_to_eef_standard",
+      "agents_present": true,
+      "methodology_present": true,
+      "methodology_path": "methods/assessment.yaml",
+      "required_fields_complete": true,
+      "missing_fields": [],
+      "cross_domain": true,
+      "disposition_owner": "enterprise-engineering-framework",
+      "classification": "bindable_now",
+      "platform_could_consume_by_reference": true,
+      "runtime_invoked": false,
+      "notes": "ECA contribution bindable by reference; EEF peer published; Platform GAP-002 Pending"
+    },
+    {
+      "route_id": "business_unit_validation_request",
+      "agents_present": true,
+      "methodology_present": true,
+      "methodology_path": "methods/assessment.yaml",
+      "required_fields_complete": true,
+      "missing_fields": [],
+      "cross_domain": true,
+      "disposition_owner": "none",
+      "classification": "bindable_now",
+      "platform_could_consume_by_reference": true,
+      "runtime_invoked": false,
+      "notes": "ECA consumer participation bindable; EP and EEF peers published; Platform GAP-002 Pending"
+    }
+  ],
+  "counts": {
+    "bindable_now": 4,
+    "bindable_after_minor_closure": 0,
+    "not_bindable": 0,
+    "not_intended_for_runtime_binding": 0
+  },
+  "platform_bindable_contract_count": 9,
+  "gaps_blocking_live_bind": [
+    "GAP-002 Platform pin/bind manifest (Platform-owned)"
+  ]
+}

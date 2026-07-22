@@ -1,0 +1,18 @@
+# Immutable authoritative contract publication release reference — ECA
+# Exact commit identity is the annotated tag peel:
+#   git rev-parse ECA-ACP-v1.0.0^{commit}
+
+reference_type: git_annotated_tag
+reference_id: ECA-ACP-v1.0.0
+classification: AUTHORITATIVE_CONTRACT_IMMUTABLE_RELEASE
+owner: engineering-capability-assessment
+registry_version: "1.0.0"
+registry_path: contracts/registry.yaml
+commit_resolution: annotated_tag_peel
+publication_decision: AUTHORITATIVE_CONTRACT_PUBLICATION.md
+validation_evidence: evidence/contract-publication/
+validation_command: py -3 validation/validate-contracts.py
+published_contract_count: 9
+platform_bindable_contract_count: 9
+semantics_changed: false
+hosted_enforcement: false

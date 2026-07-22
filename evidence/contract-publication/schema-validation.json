@@ -1,0 +1,25 @@
+{
+  "stack": 4,
+  "title": "Schema and Publication Validation",
+  "generated_at": "2026-07-22T10:34:26Z",
+  "command": "py -3 validation/validate-contracts.py",
+  "exit_code": 0,
+  "stdout": "PASS: all published authoritative contracts valid (fail-closed)\n  methods: 2\n  focus contracts: 6\n  authority: AGENTS.md",
+  "stderr": "",
+  "verdict": "PASS",
+  "mode": "fail-closed",
+  "checks": [
+    "required fields",
+    "owner and version",
+    "active paths exist",
+    "contract IDs unique",
+    "schema references resolve",
+    "runtime-bindable contracts machine-readable",
+    "proof paths not authoritative dependencies",
+    "foreign authority not assigned to ECA",
+    "design-only artefacts not marked Active"
+  ],
+  "common_schema": "schemas/authoritative-contract.schema.json",
+  "methodology_schema": "schemas/methodology.schema.json",
+  "validator": "validation/validate-contracts.py"
+}

@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/methodology.schema.json",
+  "title": "AuthoritativeMethodologyContract",
+  "description": "ECA authoritative methodology contract. Field set compatible with Platform proof methodology.schema.json; classification is authoritative rather than proof.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "classification",
+    "methodology_id",
+    "owning_domain",
+    "applicable_work_types",
+    "required_inputs",
+    "permitted_paths",
+    "prohibited_paths",
+    "required_validators",
+    "completion_conditions",
+    "escalation_conditions",
+    "permitted_dispositions",
+    "evidence_requirements",
+    "authority_constraints"
+  ],
+  "properties": {
+    "classification": {
+      "type": "string",
+      "const": "AUTHORITATIVE METHOD"
+    },
+    "methodology_id": { "type": "string" },
+    "owning_domain": {
+      "type": "string",
+      "const": "capability-assessment"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "owner": {
+      "type": "string",
+      "const": "engineering-capability-assessment"
+    },
+    "applicable_work_types": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "required_inputs": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "permitted_paths": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "prohibited_paths": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "required_validators": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "completion_conditions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "escalation_conditions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "permitted_dispositions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "evidence_requirements": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "authority_constraints": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "purpose": { "type": "string" },
+    "release_effect": { "type": "string" },
+    "compatibility": { "type": "object" },
+    "source_refs": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "stack": 3,
+  "title": "Authority Boundary Preservation",
+  "generated_at": "2026-07-22T10:34:26Z",
+  "checks": [
+    {
+      "check": "ECA does not become engineering governance",
+      "result": "PASS",
+      "evidence": [
+        "AGENTS.md prohibited: Engineering governance",
+        "methods/assessment.yaml must_not_become_engineering_governance",
+        "contracts/cross-domain.contract.yaml eca_becomes_engineering_governance prohibited"
+      ]
+    },
+    {
+      "check": "ECA does not own Runtime behaviour",
+      "result": "PASS",
+      "evidence": [
+        "AGENTS.md prohibited: Modifying Runtime or owning Runtime behaviour",
+        "methods/*.yaml must_not_modify_runtime",
+        "contracts/routing.contract.yaml eca_does_not_own_runtime_behaviour"
+      ]
+    },
+    {
+      "check": "ECA does not own EP collaboration contracts",
+      "result": "PASS",
+      "evidence": [
+        "AGENTS.md prohibited: Issuing EP Challenge or Adjudication outcomes",
+        "methods/assessment.yaml must_not_issue_ep_challenge_or_adjudication",
+        "contracts/routing.contract.yaml eca_does_not_own_ep_collaboration_contracts"
+      ]
+    },
+    {
+      "check": "Platform remains consumer only",
+      "result": "PASS",
+      "evidence": [
+        "contracts/routing.contract.yaml platform_routing_is_not_semantic_authority",
+        "contracts/cross-domain.contract.yaml ownership_preservation Platform consumer only",
+        "AGENTS.md context-loading: Platform routing not ECA semantics"
+      ]
+    },
+    {
+      "check": "Business Units remain consumers",
+      "result": "PASS",
+      "evidence": [
+        "business_unit_validation_request disposition_owner none",
+        "AGENTS.md: Business Units own implementation and runtime behaviour",
+        "contracts/cross-domain.contract.yaml business_units_may_not_own_authority"
+      ]
+    },
+    {
+      "check": "Hosting does not imply authority",
+      "result": "PASS",
+      "evidence": [
+        "AGENTS.md cross-domain handoff rules",
+        "contracts/cross-domain.contract.yaml hosting_implies_authority_ownership prohibited"
+      ]
+    },
+    {
+      "check": "ECA must not self-approve EEF standard adoption",
+      "result": "PASS",
+      "evidence": [
+        "contracts/cross-domain.contract.yaml eca_finding_to_eef_standard conditions",
+        "methods/assessment.yaml must_not_create_eef_standards",
+        "contracts/engineering-dispositions.contract.yaml findings_are_not_eef_standards"
+      ]
+    },
+    {
+      "check": "Richard is not required to relay or reconcile repository facts",
+      "result": "PASS",
+      "evidence": [
+        "AGENTS.md context-loading rules",
+        "contracts/routing.contract.yaml richard_must_not_relay_or_reconcile_repository_facts"
+      ]
+    }
+  ],
+  "assessment_constraints": [
+    "must_not_create_eef_standards",
+    "must_not_modify_runtime",
+    "must_not_issue_ep_challenge_or_adjudication",
+    "must_not_become_engineering_governance",
+    "must_not_treat_findings_as_eef_standards",
+    "must_not_treat_platform_routing_as_semantic_authority",
+    "must_not_require_sponsor_relay_of_repository_facts"
+  ],
+  "method_change_constraints": [
+    "must_not_create_eef_standards",
+    "must_not_modify_runtime",
+    "must_not_issue_ep_challenge_or_adjudication",
+    "must_not_become_engineering_governance",
+    "must_not_treat_platform_routing_as_semantic_authority",
+    "must_not_require_sponsor_relay_of_repository_facts"
+  ],
+  "disposition_constraints": [
+    "disposition_owner_for_eca_only_routes_is_engineering_capability_assessment",
+    "must_not_create_eef_standards",
+    "must_not_self_approve_eef_standard_adoption",
+    "must_not_issue_ep_challenge_or_adjudication",
+    "must_not_modify_runtime",
+    "findings_are_not_eef_standards",
+    "must_not_become_engineering_governance"
+  ],
+  "routing_constraints": [
+    "platform_routing_is_not_semantic_authority",
+    "repository_hosting_does_not_imply_authority_ownership",
+    "richard_must_not_relay_or_reconcile_repository_facts",
+    "eca_does_not_own_runtime_behaviour",
+    "eca_does_not_own_ep_collaboration_contracts",
+    "eca_is_not_engineering_governance"
+  ],
+  "prohibited_transfers": [
+    "eca_self_approves_eef_standard_adoption",
+    "eca_creates_or_amends_eef_standards",
+    "eca_issues_ep_challenge_or_adjudication",
+    "eca_modifies_runtime",
+    "eca_becomes_engineering_governance",
+    "shared_or_bu_as_authority_owner",
+    "platform_routing_as_semantic_authority",
+    "hosting_implies_authority_ownership",
+    "sponsor_as_orchestration_or_relay_layer"
+  ]
+}
